@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blooming Roots | Online Nursery</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS Connection -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="nav-top">
+            <div class="nav-left">
+                <div class="menu-icon"><i class="fas fa-bars"></i></div>
+                <div class="logo"><i class="fas fa-leaf"></i> Blooming Roots</div>
+            </div>
+            <div class="nav-right">
+                <button class="icon-btn"><i class="far fa-bell"></i><span class="badge">2</span></button>
+                <button class="icon-btn" onclick="alert('Cart functionality is simulated!')">
+                    <i class="fas fa-shopping-bag"></i><span class="badge" id="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+        
+        <div class="search-container">
+            <div class="search-bar">
+                <i class="fas fa-search" style="color: #999;"></i>
+                <input type="text" id="searchInput" placeholder="Search for plants, seeds, tools (e.g., Rose, Fertilizer)...">
+            </div>
+        </div>
+
+        <!-- AUTH NAVIGATION: LOGIN / SIGN UP -->
+        <div id="auth-nav">
+            <a class="auth-link" onclick="openModal('signInModal')"><i class="fas fa-sign-in-alt"></i> Login</a>
+            <a class="auth-link" onclick="openModal('signUpModal')"><i class="fas fa-user-plus"></i> Sign Up</a>
+        </div>
+
+        <!-- USER PROFILE NAVIGATION (Shown after login) -->
+        <div id="user-profile-nav">
+            <div class="user-info">
+                <i class="fas fa-user-circle"></i> <span id="display-username">Plant Lover</span>
+            </div>
+            <button class="logout-btn" onclick="logoutUser()">Logout</button>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Bring Nature Home</h1>
+            <p>India's premier nursery for indoor plants, outdoor blooms, organic seeds, and premium gardening tools.</p>
+            <button class="cta-btn" onclick="document.getElementById('products-anchor').scrollIntoView({behavior: 'smooth'})">Shop Now</button>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories">
+        <h2 class="section-title">Shop by Category</h2>
+        <p class="section-subtitle">Explore our curated collections for every corner of your garden</p>
+        <div class="cat-grid">
+            <div class="cat-card" onclick="filterProducts('Tools')">
+                <img src="https://z-cdn-media.chatglm.cn/files/3ae8a3b6-9bca-451a-ac59-26f35c0c426b.jpeg?auth_key=1874728243-39c5d1f4adce4272b09098c2d96b9ad1-0-096b208fb14b68dc8a3ea3326822883b" alt="Tools & Fertilizers">
+                <div class="cat-overlay"><h3>Tools & Fertilizers</h3></div>
+            </div>
+            <div class="cat-card" onclick="filterProducts('Indoor')">
+                <img src="https://z-cdn-media.chatglm.cn/files/923fbb69-60a1-49fa-aa58-eb0b2643a538.jpeg?auth_key=1874722348-19fe5e8c21104d7bbc80abaac379aa48-0-65e624a64ccd03d90ce185cd544c6f0d" alt="Plants">
+                <div class="cat-overlay"><h3>Plants</h3></div>
+            </div>
+            <div class="cat-card" onclick="filterProducts('Seeds')">
+                <img src="https://z-cdn-media.chatglm.cn/files/572439a3-f736-4add-9467-467e1ace501c.jpeg?auth_key=1874722348-f7386638333c448484211fda74e75c1e-0-1fac368262f0f00d5a373e33bd86d474" alt="Seeds">
+                <div class="cat-overlay"><h3>Seeds</h3></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Grid -->
+    <div id="filter-bar" class="filter-status-bar">
+        <span id="active-filter-text">Showing: All Products</span>
+        <button class="reset-filter-btn" onclick="renderProducts()">Show All</button>
+    </div>
+
+    <div class="product-grid" id="products-anchor">
+        <!-- Javascript will populate products here -->
+    </div>
+
+    <!-- Feedback Form -->
+    <section class="feedback-section" id="feedback">
+        <h2 class="section-title">We Value Your Feedback</h2>
+        <div class="feedback-container">
+            <form class="feedback-form" onsubmit="submitFeedback(event)">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" id="feedback-name" class="form-control" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="feedback-email" class="form-control" placeholder="Your Email" required>
+                </div>
+                <div class="form-group">
+                    <label>Rating</label>
+                    <select id="feedback-rating" class="form-control">
+                        <option>5 Stars - Excellent</option>
+                        <option>4 Stars - Good</option>
+                        <option>3 Stars - Average</option>
+                        <option>2 Stars - Poor</option>
+                        <option>1 Star - Bad</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea id="feedback-message" class="form-control" rows="4" placeholder="Tell us about your experience..." required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Submit Feedback</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- About Brief -->
+    <section class="about-brief">
+        <h2>Why Choose Blooming Roots?</h2>
+        <p>We specialize in 100% organic products sourced directly from Indian farmers. From the rare Snake Plant to high-yield vegetable seeds, we ensure your garden blooms with health. Enjoy doorstep delivery and cash on payment options across India.</p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Blooming Roots</h4>
+                <p>Cultivating happiness, one plant at a time. Your trusted partner for all things green.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Shipping Policy</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Track Order</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <p>Subscribe for gardening tips and exclusive offers.</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); showToast('Subscribed successfully!', 'success')">
+                    <input type="email" placeholder="Your email" required>
+                    <button>Sub</button>
+                </form>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2023 Blooming Roots. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- === MODALS START === -->
+
+    <!-- 1. SIGN IN MODAL -->
+    <div id="signInModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('signInModal')">&times;</span>
+            <h2>Welcome Back</h2>
+            <div class="modal-form">
+                <label>Email or Mobile</label>
+                <input type="text" id="signin-email" placeholder="Enter email or mobile">
+                <label>Password</label>
+                <input type="password" id="signin-pass" placeholder="Enter password">
+                <button class="modal-btn" onclick="handleSignIn()">Login</button>
+            </div>
+            <div class="switch-auth">
+                New here? <span onclick="switchModal('signInModal', 'signUpModal')">Create an Account</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. SIGN UP MODAL -->
+    <div id="signUpModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('signUpModal')">&times;</span>
+            <h2>Create Account</h2>
+            <div class="modal-form">
+                <label>Full Name</label>
+                <input type="text" id="signup-name" placeholder="Your Name">
+                <label>Email</label>
+                <input type="email" id="signup-email" placeholder="Your Email">
+                <label>Mobile Number</label>
+                <input type="tel" id="signup-mobile" placeholder="10-digit Mobile">
+                <label>Password</label>
+                <input type="password" id="signup-pass" placeholder="Create Password">
+                <button class="modal-btn" onclick="handleSignUp()">Sign Up</button>
+            </div>
+            <div class="switch-auth">
+                Already have an account? <span onclick="switchModal('signUpModal', 'signInModal')">Login</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. CHECKOUT MODAL -->
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content" style="max-width: 500px;">
+            <span class="close-modal" onclick="closeModal('checkoutModal')">&times;</span>
+            <h3 style="color: var(--primary-green); font-size: 1.5rem; margin-bottom: 5px;">Checkout</h3>
+            <p style="color: #666; margin-bottom: 20px;">Complete your order details</p>
+            
+            <div>
+                <label style="font-weight: 500; font-size: 0.9rem;">Delivery Address:</label>
+                <textarea id="addressInput" rows="3" class="form-control" placeholder="House No, Street, City, Pin Code" style="margin-top: 8px;"></textarea>
+                
+                <!-- MAP REMOVED AS REQUESTED -->
+                
+                <div class="payment-method">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <div>
+                        <strong>Cash on Delivery (COD)</strong>
+                        <div style="font-size: 0.8rem; color: #666;">Pay comfortably upon receiving your plants.</div>
+                    </div>
+                </div>
+                
+                <button class="modal-btn" onclick="placeOrder()">Confirm Order</button>
+            </div>
+        </div>
+    </div>
+    <!-- === MODALS END === -->
+
+    <!-- Custom JS Connection -->
+    <script src="script.js"></script>
+</body>
+</html>
